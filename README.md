@@ -7,6 +7,11 @@
 
 > 本项目仅为镜像修复/部署脚本，不含上游任何程序代码。
 
+## 端口说明
+
+默认映射 **8090 -> 容器 8095**。如果你的机器上 8090 被占用，改 `docker-compose.yml` 里的
+`ports` 第一段即可（容器内部固定 8095，由 nginx 监听，不要改第二段）。
+
 ## 一键部署
 
 ```bash
@@ -16,7 +21,7 @@ mkdir -p config logs media playwright
 docker compose up -d
 ```
 
-访问 `http://<NAS-IP>:8095`，默认账号 **admin / password**，登录后立即修改。
+访问 `http://<NAS-IP>:8090`，默认账号 **admin / password**，登录后立即修改。
 
 如果 GHCR 包是私有的，先登录一次：
 
@@ -38,7 +43,7 @@ curl -fsSL -o stub/sitecustomize.py \
   https://raw.githubusercontent.com/a7890888a-del/symedia-patched/main/stub/sitecustomize.py
 
 docker run -d --name symedia --restart unless-stopped \
-  -p 8095:8095 \
+  -p 8090:8095 \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -v $PWD/config:/app/config \
   -v $PWD/logs:/logs \
@@ -152,7 +157,7 @@ docker exec symedia curl -s -o /dev/null -w '%{http_code}\n' \
 
 ```bash
 docker ps --filter name=symedia                   # 应为 Up，无 Restarting
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8095/   # 200
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8090/   # 200
 docker exec symedia ss -lntp | grep 18095         # LISTEN
 ```
 
