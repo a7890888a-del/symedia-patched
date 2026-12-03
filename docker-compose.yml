@@ -4,7 +4,7 @@ services:
     container_name: symedia
     restart: unless-stopped
     ports:
-      - "8095:8095"
+      - "8090:8095"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./config:/app/config
